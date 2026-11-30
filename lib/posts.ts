@@ -1443,6 +1443,61 @@ export const POSTS: Post[] = [
           "What's the fastest way to check if I'm owed money from mandatory overtime shifts? Compare your actual hours worked to your pay stub's overtime line using the [overtime calculator](/calculators/overtime-calculator); a mismatch there is a far more common (and fixable) problem than the mandatory scheduling itself."
         ] }
     ]
+  },
+  {
+    slug: "wage-claim-status",
+    title: "Wage Claim Status: How to Check a Filed Unpaid Wage Claim",
+    description: "How to find your wage claim status after filing, what common agency updates mean, when to follow up, and how to keep a state claim moving without mistaking a delay for a decision.",
+    date: "2026-11-30", readMins: 8, keyword: "wage claim status", related: ["back-pay-calculator"],
+    body: [
+      { p: [
+          "To check a wage claim status, start with the labor agency that received it, using the claim number or confirmation email from your filing. Look for an online case portal, then check the agency's last letter or message for a response deadline. If there is no portal or the record has not changed, contact the agency through its published phone or email and ask whether the claim was received, assigned, or waiting on information. A status label is a progress update, not a ruling that your wages were paid correctly.",
+          "The useful question after you file is usually not simply \"where is my case?\" It is what the agency needs next, who has the next action, and by when. This guide gives you a repeatable way to answer those questions, keep a clean record, and recognise when a claim is stalled. The process varies by state and by agency, so use the filing instructions for your own case as the authority."
+        ] },
+      { h: "Find the right agency and case record", p: [
+          "First, identify where you filed. A state labor department, a local wage enforcement office, and the federal Department of Labor's Wage and Hour Division are separate offices. They do not necessarily share case records. If you filed through a state portal, a call to the federal office will not reveal that state case's status. The [Wage and Hour Division complaint page](https://www.dol.gov/agencies/whd/contact/complaints) explains how to contact the federal office and what to expect when you make a federal complaint.",
+          "Search the email address and phone number you used on the filing for the agency's receipt, reference number, or request for evidence. Save the submission date, confirmation screen, and a copy of every attachment. If you filed by mail or over the phone, write down the date and the person's name or reference number. A claim number is often the fastest way for an intake worker to locate the file, but an agency may use a different identifier, such as an intake number or complaint number.",
+          "If you cannot find a confirmation, ask whether the complaint was received and entered into the system before submitting it a second time. A duplicate can split your correspondence or make it harder to see which set of documents belongs to the active case. If the office says it has no record, ask what proof of delivery or filing method it can accept, then follow that instruction."
+        ] },
+      { h: "What common status updates mean", p: [
+          "Agencies use different words, and some do not publish a live status at all. The labels below are common descriptions, not a universal code. Ask the caseworker what the specific label means in your agency's process and whether you have an action due.",
+        ], table: { headers: ["Update you see or hear", "What it commonly means", "Your next step"], rows: [
+          ["Received or submitted", "The office has your intake, but may not have reviewed it for completeness.", "Keep the receipt and ask when to check again if no timeframe was given."],
+          ["More information needed", "The investigator or intake team needs records or a clearer answer before it can proceed.", "Reply by the stated deadline, label each file, and keep a copy of what you send."],
+          ["Assigned or under review", "A staff member or team is handling the matter; investigation may still take time.", "Ask who will contact you next and how to report a new address or phone number."],
+          ["Employer contacted or response pending", "The employer may have been asked for records or a response.", "Preserve your own time and pay records; do not assume this is a finding."],
+          ["Closed, resolved, or dismissed", "The agency has ended its file, with different possible reasons and outcomes.", "Read the written notice, note any appeal or reconsideration deadline, and get advice promptly if needed."]
+        ] } },
+      { h: "Prepare a useful status enquiry", p: [
+          "Before you call or write, put the claim number, filing date, employer name, and a short description of the unpaid wages in front of you. Then ask a few focused questions: Is the complaint in the system? Has it been assigned? Is anything missing from me? What is the next event or expected update? Is there a deadline I must meet? What is the best way to submit additional records? Write down the date, the office, the name or extension of the person you reached, and the answer.",
+          "Keep the note factual. For example: \"I filed on 4 March, reference 12345. I am checking whether my time records uploaded successfully and whether you need anything else from me.\" If you leave voicemail, include a callback number and one clear question. Avoid sending a new long narrative every time you follow up; a concise timeline helps the person reading it find the issue and see what has changed.",
+          "If you have moved, changed your email, or changed phone numbers, update the agency in the manner it specifies. A missed letter can lead to a deadline passing even while you believe the file is simply waiting. Keep copies of delivery confirmations and update your own calendar with every date the agency gives you."
+        ] },
+      { h: "Keep evidence organised while you wait", p: [
+          "A status check does not replace your records. Save pay stubs, schedules, timecards, messages about hours or rates, and your own notes of work performed. Put them in date order and use clear filenames such as \"2026-02-13-pay-stub.pdf\". If the employer changes a time record or pays some of the amount after you filed, preserve the original record and the new one, and tell the agency what changed. Do not edit the only copy of an original document.",
+          "Keep a simple log with four columns: date, agency contact, what the agency said, and your next action or deadline. This prevents you from repeating the same enquiry and makes it easier to explain a delay if the case is transferred. The [how to read a pay stub guide](/blog/how-to-read-a-pay-stub) can help you identify the earnings lines, and [how to file a wage claim](/blog/how-to-file-a-wage-claim) covers the filing materials to gather.",
+          "If your claim involves overtime, preserve the workweek boundaries and daily hours, not only the pay-period total. Overtime is commonly assessed by workweek, and some states also apply daily rules. The [overtime rules by state guide](/blog/overtime-rules-by-state) explains why two weeks on one pay stub may need to be checked separately. For the basic calculation, see [how to calculate overtime pay](/blog/how-to-calculate-overtime-pay)."
+        ] },
+      { h: "Check the amount while the case is pending", p: [
+          "A filed amount can be an estimate, and it may need to change when you find another stub or correct the number of affected weeks. WageCoach's back-pay estimator uses its overtime engine to rebuild a typical week's gross, compare it with the amount actually paid, and apply a federal look-back assumption. In the engine's worked case, a non-exempt worker at $20 an hour works 50 hours but receives $1,000 straight time. Correct weekly gross is $1,100, leaving a $100 weekly shortfall. Across 26 affected weeks the estimator returns $2,600 in back pay and $2,600 in potential equal liquidated damages, or $5,200 total potential recovery.",
+          "That is a reproducible calculation from WageCoach's own estimator, not a promise that an agency will award that amount. The estimator uses the federal two-year look-back unless the input marks a potentially willful violation; state law can allow different periods or remedies. The [back-pay calculator](/calculators/back-pay-calculator) shows the estimate, and [statute of limitations on unpaid wages](/blog/statute-of-limitations-unpaid-wages) explains why timing matters. Compare its assumptions with your own records before relying on the number in a demand or filing."
+        ] },
+      { h: "When to follow up or get help", p: [
+          "Follow the response interval the agency gives you. If it gives no interval, ask when a status check is appropriate, then wait until that date unless you have a deadline, a new address, new evidence, or another urgent change to report. If the agency misses its own stated update date, send one brief enquiry referencing the date and the claim number. There is no single federal timeline that applies to every state claim, and workload, jurisdiction, and the type of dispute can all affect the wait.",
+          "Ask for a supervisor or the agency's complaint process if you cannot get an answer after reasonable attempts. If you receive a closure notice, a settlement offer, or a request to sign away rights, read the full document and its deadline before responding. An attorney or worker centre may help you understand options, particularly where the unpaid amount is large, several workers are affected, or the limitation period may be close. A status enquiry does not pause a filing deadline unless the relevant law says it does.",
+          "The federal [Wage and Hour Division FAQ](https://www.dol.gov/agencies/whd/flsa/faq) answers general questions about federal wage protections. For a state case, use the state agency named on your receipt. This article is general information, not legal advice, and does not provide access to an agency's private case system."
+        ] },
+      { h: "Frequently asked questions", p: [
+          "Can I check my wage claim status online? Sometimes. Use the same state or federal agency portal where you filed and search with its case reference. Some agencies provide online updates; others require a phone call or written enquiry.",
+          "How long does a wage claim take? There is no single timeline for every agency or case. Ask the office handling your claim what stage it has reached and when it recommends that you check again.",
+          "Does \"under review\" mean the agency agrees with me? No. It usually means the matter is being considered or investigated. It is not a finding that wages are owed or that the employer violated the law.",
+          "What if the employer pays me after I file? Keep proof of the payment, compare it with the wages claimed, and notify the agency. A partial payment may change the balance without resolving every issue in the complaint.",
+          "Should I file again if I have not heard back? Check first whether the original filing was received. Ask the agency how it wants you to supplement the existing case; do not create a duplicate unless it instructs you to."
+        ] },
+      { h: "A simple next-step checklist", p: [
+          "Find your receipt and reference number. Confirm which agency has the case. Check the portal or the latest letter for an action or deadline. Organise your hours, pay stubs, and correspondence. Send one short status enquiry with a clear question, then record the answer and the date to follow up. If the agency has issued a decision or deadline, read the notice carefully and act on that date rather than waiting for another status update."
+        ] }
+    ]
   }
 ];
 
