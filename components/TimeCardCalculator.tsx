@@ -1,5 +1,6 @@
 "use client";
 
+import { replaceCalculatorUrl } from "@/lib/calculator-url";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { computeTimeCard, MAX_ROWS, type TimeRow } from "@/lib/timecard";
 import { DEFAULT_TIMECARD, blankRow, decodeTimeCard, encodeTimeCard, type TimeCardState } from "@/lib/timecard-url";
@@ -24,7 +25,7 @@ export default function TimeCardCalculator() {
 
   useEffect(() => {
     if (!hydrated.current) return;
-    window.history.replaceState(null, "", `${window.location.pathname}?${encodeTimeCard(inp)}`);
+    replaceCalculatorUrl(encodeTimeCard(inp));
   }, [inp]);
 
   const r = useMemo(() => computeTimeCard(inp), [inp]);

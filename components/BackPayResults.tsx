@@ -1,5 +1,6 @@
 "use client";
 
+import { calculatorShareUrl } from "@/lib/calculator-url";
 import { useState } from "react";
 import { dollars } from "@/lib/federal";
 import { CLAIM_LABELS, type BackPayInputs, type BackPayResult } from "@/lib/backpay";
@@ -35,8 +36,7 @@ export default function BackPayResults({ inp, r }: { inp: BackPayInputs; r: Back
 
   const share = async () => {
     try {
-      window.history.replaceState(null, "", `${window.location.pathname}?${encodeBackPay(inp)}`);
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(calculatorShareUrl(window.location.href, encodeBackPay(inp)));
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch { /* clipboard blocked */ }

@@ -47,6 +47,7 @@
  * load gtag.js in a native shell.
  */
 "use client";
+import { analyticsPageContext } from "./analytics-page";
 import { ActiveReturnTracker } from "./active-return-tracker";
 
 import { Suspense, useEffect, useRef } from "react";
@@ -101,7 +102,7 @@ function pushCommand(..._command: GtagArgs): void {
 export function track(event: string, params: Record<string, unknown> = {}): boolean {
   if (!analyticsEnabled) return false;
   if (typeof window === "undefined") return false;
-  pushCommand("event", event, params);
+  pushCommand("event", event, { ...params, ...analyticsPageContext(window.location.href, document.referrer) });
   return true;
 }
 
@@ -122,14 +123,12 @@ export function identify({ userRef, plan }: { userRef: string; plan: AnalyticsPl
 
 /** Send a page_view for one resolved URL. Exported for tests and for products
  *  that route outside the App Router (a modal treated as a page, say). */
-export function trackPageView(url: string): boolean {
+export function trackPageView(): boolean {
   if (!analyticsEnabled) return false;
   if (typeof window === "undefined") return false;
-  pushCommand("event", "page_view", {
-    page_path: url,
-    page_location: window.location.href,
-    page_title: document.title,
-  });
+  const context = analyticsPageContext(window.location.href, document.referrer);
+  pushCommand("set", context);
+  pushCommand("event", "page_view", { ...context, page_title: document.title });
   return true;
 }
 
@@ -147,11 +146,10 @@ function PageViews() {
   useEffect(() => {
     if (!analyticsEnabled || !pathname) return;
     // Hooks trigger observation; the browser URL is the emission-time source of truth.
-    const current = new URL(window.location.href);
-    const url = current.pathname + current.search;
+    const url = analyticsPageContext(window.location.href).page_path;
     if (lastSent.current === url) return;
     lastSent.current = url;
-    trackPageView(url);
+    trackPageView();
   }, [pathname, searchParams]);
 
   return null;
@@ -189,7 +187,7 @@ export function OpenHelmAnalytics() {
         {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 window.gtag = window.gtag || gtag;
-gtag('set', { send_page_view: false });
+gtag('set', { send_page_view: false, page_path: window.location.pathname, page_location: window.location.origin + window.location.pathname, page_referrer: document.referrer ? new URL(document.referrer).origin : "" });
 gtag('js', new Date());
 gtag('config', '${MEASUREMENT_ID}', { send_page_view: false });`}
       </Script>

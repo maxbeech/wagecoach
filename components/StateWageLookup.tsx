@@ -1,5 +1,6 @@
 "use client";
 
+import { replaceCalculatorUrl } from "@/lib/calculator-url";
 import { useEffect, useState } from "react";
 import { dollars } from "@/lib/federal";
 import { effectiveMinWage, getStateByAbbr, STATES } from "@/lib/states";
@@ -28,7 +29,7 @@ export default function StateWageLookup({ seedAbbr = "CA", focus = "minwage" }: 
   }, []);
   const onChange = (a: string) => {
     setAbbr(a);
-    window.history.replaceState(null, "", `${window.location.pathname}?st=${a}`);
+    replaceCalculatorUrl(new URLSearchParams({ st: a }).toString());
   };
 
   const s = getStateByAbbr(abbr) ?? STATES[0];

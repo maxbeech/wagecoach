@@ -1,3 +1,4 @@
+import { calculatorLocation, calculatorShareUrl } from "../lib/calculator-url.ts";
 import { encodeInputs, decodeInputs } from "../lib/pay-url.ts";
 import { getStateByAbbr } from "../lib/states.ts";
 import { type PayInputs } from "../lib/overtime.ts";
@@ -32,5 +33,11 @@ eq(out.state, null, "unknown state code -> null");
 // Unknown state code keeps the seed's state if provided
 out = decodeInputs("?st=ZZ", { state: CA });
 eq(out.state?.abbr, "CA", "unknown state code -> seed state");
+
+const landing = "https://wagecoach.com/wage-claim?utm_source=search&rate=15&session_id=private#calculator";
+const edited = calculatorLocation(landing, "rate=20&hrs=46");
+eq(edited.href, "https://wagecoach.com/wage-claim?utm_source=search&rate=20&hrs=46#calculator", "calculator edits preserve attribution and replace the previous input");
+eq(calculatorShareUrl(edited.href, "rate=20&hrs=46"),
+  "https://wagecoach.com/wage-claim?rate=20&hrs=46", "share URL carries only the inputs needed for the calculation");
 
 report("pay-url");

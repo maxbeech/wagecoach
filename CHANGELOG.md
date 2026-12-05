@@ -1,3 +1,7 @@
+## 2026-12-05 · Calculator measurement
+
+- Send safe page URLs to analytics. Exclude calculator inputs, checkout session identifiers and referrer query strings while preserving campaign attribution. Editing a calculation no longer adds a page view.
+
 ## 2026-11-08 — Correct city wage rates already in force
 
 - Apply the July 2026 city rates in the shared registry, updating search titles, visible copy, lists and pay-calculator defaults together.

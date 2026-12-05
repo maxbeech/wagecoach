@@ -1,5 +1,7 @@
 "use client";
 
+import { calculatorShareUrl } from "@/lib/calculator-url";
+import { encodeInputs } from "@/lib/pay-url";
 import { useState } from "react";
 import { dollars, qty } from "@/lib/federal";
 import { effectiveMinWage } from "@/lib/states";
@@ -24,7 +26,7 @@ export default function PayResults({ inp, r }: { inp: PayInputs; r: PayBreakdown
   const belowMin = inp.hourlyRate > 0 && inp.hourlyRate < minWage;
 
   const share = async () => {
-    try { await navigator.clipboard.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard blocked */ }
+    try { await navigator.clipboard.writeText(calculatorShareUrl(window.location.href, encodeInputs(inp))); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard blocked */ }
   };
 
   return (

@@ -1,5 +1,6 @@
 "use client";
 
+import { replaceCalculatorUrl } from "@/lib/calculator-url";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DEFAULT_BACKPAY, estimateBackPay, type BackPayInputs, type ClaimType } from "@/lib/backpay";
 import { decodeBackPay, encodeBackPay } from "@/lib/backpay-url";
@@ -30,7 +31,7 @@ export default function BackPayCalculator({ seed }: { seed?: Partial<BackPayInpu
 
   useEffect(() => {
     if (!hydrated.current) return;
-    window.history.replaceState(null, "", `${window.location.pathname}?${encodeBackPay(inp)}`);
+    replaceCalculatorUrl(encodeBackPay(inp));
   }, [inp]);
 
   const r = useMemo(() => estimateBackPay(inp), [inp]);

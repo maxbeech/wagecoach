@@ -2,6 +2,7 @@
 "use client";
 import { useEffect } from "react";
 import { observeActiveReturns } from "./analytics-return-browser";
+import { analyticsPageContext } from "./analytics-page";
 
 type AnalyticsWindow = Window & { dataLayer?: unknown[] };
 function queue(..._command: unknown[]): void {
@@ -18,7 +19,10 @@ export function ActiveReturnTracker({ measurementId, consentStorageKey }: { meas
     try { return observeActiveReturns({
       storage: window.localStorage, document, now: () => Date.now(),
       consented: () => !consentStorageKey || window.localStorage.getItem(consentStorageKey) === "granted",
-      send: (event, params) => { queue("event", event, { ...params, send_to: measurementId }); return true; },
+      send: (event, params) => {
+        queue("event", event, { ...params, send_to: measurementId, ...analyticsPageContext(window.location.href, document.referrer) });
+        return true;
+      },
       onError: error => console.error("[openhelm-analytics] Active return measurement failed", error),
     }); } catch (error) {
       console.error("[openhelm-analytics] Active return storage is unavailable", error);

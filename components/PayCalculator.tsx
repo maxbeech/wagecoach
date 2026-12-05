@@ -1,5 +1,6 @@
 "use client";
 
+import { replaceCalculatorUrl } from "@/lib/calculator-url";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { computePay, DEFAULT_PAY, type PayInputs } from "@/lib/overtime";
 import { decodeInputs, encodeInputs } from "@/lib/pay-url";
@@ -29,7 +30,7 @@ export default function PayCalculator({ seed }: { seed?: Partial<PayInputs> }) {
 
   useEffect(() => {
     if (!hydrated.current) return;
-    window.history.replaceState(null, "", `${window.location.pathname}?${encodeInputs(inp)}`);
+    replaceCalculatorUrl(encodeInputs(inp));
   }, [inp]);
 
   const r = useMemo(() => computePay(inp), [inp]);
