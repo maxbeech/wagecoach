@@ -258,3 +258,5 @@ Page-view deduplication uses the actual browser URL at emission, preventing a st
 
 
 Funnel review (8 November 2026): [city rate corrections and validation](docs/funnel-audit-2026-11-08.md).
+
+The production runtime pins Next.js 16.5.0 and Sentry 10.78.0.

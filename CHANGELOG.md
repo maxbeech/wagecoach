@@ -1,3 +1,7 @@
+## 2026-12-05 · Runtime updates
+
+- Update Next.js and Sentry to releases containing the applicable security fixes.
+
 ## 2026-12-05 · Calculator measurement
 
 - Send safe page URLs to analytics. Exclude calculator inputs, checkout session identifiers and referrer query strings while preserving campaign attribution. Editing a calculation no longer adds a page view.
