@@ -135,7 +135,7 @@ export const POSTS: Post[] = [
         ] },
       { h: "States that raised pay on January 1, 2026", p: [
           "Nineteen states raised their minimum wage on January 1, 2026, many through automatic inflation indexing. That includes big economies like California, New York, Colorado, Washington, and Arizona, plus Ohio, Michigan, Missouri, Montana, and others.",
-          "Indexing matters because it means the raise happens every year without a new law. If your state indexes to inflation, expect another bump every January."
+          "Indexing matters because it means the raise happens every year without a new law. If your state indexes to inflation, expect another bump every January. Smaller indexed states follow the same pattern: [Vermont](/states/vermont) is at $14.42 and [South Dakota](/states/south-dakota) at $11.85 for 2026."
         ] },
       { h: "Mid-year increases in 2026", p: [
           "Not every raise lands on January 1, so the rate that applied in February is not always the rate in October. Alaska went from $13.00 to $14.00 on July 1, 2026, the next step in a schedule set by a 2024 ballot measure, and it rises to $15.00 on July 1, 2027. Alaska has no tip credit, so tipped workers get the full minimum in cash.",
