@@ -14,6 +14,51 @@ export interface Post {
 
 export const POSTS: Post[] = [
   {
+    slug: "wage-claim-california",
+    title: "Wage Claim California: How to File With the Labor Commissioner",
+    description: "How to file a California wage claim with the Labor Commissioner's DLSE, what happens after you file, the waiting-time penalty for unpaid final wages, and a worked example from WageCoach's own California overtime engine.",
+    date: "2026-12-08", readMins: 8, keyword: "wage claim california", related: ["back-pay-calculator","overtime-calculator"],
+    body: [
+      { p: [
+          "To file a wage claim in California, you submit it to the Labor Commissioner's Office, which works through the Division of Labor Standards Enforcement (DLSE). The office can investigate, set a settlement conference and send an unresolved claim to a hearing. You can file yourself without a lawyer. California's rules are stricter than federal ones because they count daily hours as well as the workweek, and they add penalties for final wages that are paid late.",
+          "This guide sets out the steps, the penalties that make California claims different, and a worked example run through the WageCoach California overtime engine. The figures are general information and self-help, not legal advice. WageCoach is not a law firm."
+        ] },
+      { h: "What a California wage claim can cover", p: [
+          "The Labor Commissioner handles unpaid wages that California law requires an employer to pay. The usual claims are regular pay below the minimum wage, unpaid overtime, final wages after a job ends and some unlawful deductions. A claim is only as strong as the hours behind it, so the first task is to compare what you were paid with what you actually worked.",
+          "Overtime is where California differs most from the rest of the country. Hours over 8 in a single workday are overtime even when the week totals 40 or fewer, and hours over 12 in a day are double time. The full rules are in [California overtime rules](/blog/california-overtime-rules). A stub that shows only weekly overtime can therefore hide a daily shortfall."
+        ] },
+      { h: "How to file, step by step", p: [
+          "Step one is to gather your records: pay stubs, bank deposits, schedules, and any texts or emails that show when you worked. You do not need a complete set of time records to file, but the more you have, the faster the office can check the numbers.",
+          "Step two is to file the claim. The DLSE accepts claims online, by email, by mail and in person at a local office, and its initial claim form asks for your employer, your dates of work, your rate of pay and the amount you believe is owed. The [DLSE guide to filing a wage claim](https://dir.ca.gov/DLSE/HowToFileWageClaim.htm) lists the current routes.",
+          "Step three is the settlement conference. The Labor Commissioner's Office sets a date for a conference at which the employer and employee try to resolve the claim. Many claims end here. Step four is the hearing. If the claim does not settle, a hearing officer from the Labor Commissioner's Office decides it."
+        ] },
+      { h: "The penalties that make California different", p: [
+          "Waiting-time penalties are the biggest difference. Under California Labor Code 203, when an employer willfully fails to pay the final wages of an employee who quit or was fired, the penalty equals the employee's daily rate of pay for each day the wages stay unpaid, up to 30 days. The count runs in calendar days, so weekends and holidays are included. The [final paycheck rules](/blog/final-paycheck-laws-by-state) set out when a last check is due in each situation.",
+          "Willfulness is the question that decides the penalty. A late payment is treated as willful only where there is no good-faith dispute over the amount. An employer that cites a dispute with no evidence behind it is in a weak position. Lawyers also note that the penalty can stop running once a complaint is filed, so the date you file matters. Keep a record of when you filed and what you sent."
+        ] },
+      { h: "A worked example from the WageCoach California engine", p: [
+          "Take a worker paid $22 an hour who works 46 hours over five days: 10, 10, 10, 10 and 6 hours. The table compares what the federal weekly rule pays with what California's daily rule pays. Both figures come from the overtime engine on this site, using the hours above and no deductions.",
+        ], table: { headers: ["Rule", "Straight-time hours", "Overtime hours", "Gross for the week"], rows: [
+          ["Federal weekly rule", "40 at $22 = $880.00", "6 at $33 = $198.00", "$1,078.00"],
+          ["California daily rule", "38 at $22 = $836.00", "8 at $33 = $264.00", "$1,100.00"]
+        ] } },
+      { p: [
+          "The California figure is $22 higher for the same 46 hours. If the employer paid only the federal figure, the shortfall is $22 a week, which is $220 over ten weeks before any penalty. That is the kind of number a claim is built on: it is small per week, but it accumulates, and it is easy to miss on a stub. The [back-pay calculator](/calculators/back-pay-calculator) converts a weekly shortfall into a figure for the whole claim period.",
+          "A final-pay claim works differently. Using the same $22 rate on an eight-hour day, the daily rate is $176 ($22 multiplied by 8). If the final wages were still unpaid after 30 days, the waiting-time penalty would be up to $5,280 ($176 multiplied by 30), on top of the wages owed. That is the maximum for a willful delay, not a guaranteed sum, and it depends on the facts of the case."
+        ] },
+      { h: "What to do before you file", p: [
+          "Check the time limit first. The deadline to bring a claim depends on what kind of claim it is, and the sources on this question do not give one period for every case. Do not assume a single number applies. The periods are explained in [statute of limitations for unpaid wages](/blog/statute-of-limitations-unpaid-wages), and the Labor Commissioner's own guidance should be checked before you rely on any date.",
+          "Consider a written demand first. A letter that sets out the amount you think is owed, the hours it is based on and a reasonable date for payment can settle a claim before it reaches a hearing, and it gives you a dated record. The steps for writing one are in [demand letter for unpaid wages](/blog/demand-letter-unpaid-wages). The [California filing guide on the state page](/states/california#wage-claim) lists the agency and route for the state in one place."
+        ] },
+      { h: "Frequently asked questions", p: [
+          "Do I need a lawyer to file a California wage claim? No. The DLSE process is built for workers to file on their own. A lawyer can help where the sums are large, the employer is contesting the claim or you face retaliation, and the [attorney for unpaid wages](/blog/attorney-for-unpaid-wages) guide explains when that is worth considering.",
+          "Can I file while I still work for the employer? You can, but if you are worried about how your employer will react, take advice before you file, and keep copies of your records somewhere outside work.",
+          "Does filing a claim stop the waiting-time penalty? Lawyers note that the penalty can stop accruing once a complaint is filed, so the date matters. Check the rule for your situation before relying on it, and see [wage claim status](/blog/wage-claim-status) for what happens after a claim is lodged.",
+          "Are the figures on this page final? No. They are conservative estimates from the hours you enter. The amount you can recover depends on the claim type, the time limits and your employer's records, and this page is not legal advice."
+        ] }
+    ]
+  },
+  {
     slug: "what-is-gross-pay",
     title: "What Is Gross Pay? What Counts, What Comes Out, and How to Check It",
     description: "Gross pay is your earnings before any deduction. What belongs in it, what does not, how garnishments and overtime use it, and a worked example from WageCoach's own overtime engine.",
