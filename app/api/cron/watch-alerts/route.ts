@@ -21,7 +21,10 @@ export async function GET(req: Request) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(today)) return NextResponse.json({ ok: false, reason: "bad_date" }, { status: 400 });
   const summary = await runAlerts(today, defaultDeps());
   if ("error" in summary) {
-    captureServerMessage("Wage Watch cron is not configured", { scope: "watch_alerts", missing: "DATABASE_URL" });
+    // not_configured: no DATABASE_URL. store_unavailable: runAlerts already reported the exception.
+    if (summary.error === "not_configured") {
+      captureServerMessage("Wage Watch cron is not configured", { scope: "watch_alerts", missing: "DATABASE_URL" });
+    }
     return NextResponse.json({ ok: false, reason: summary.error }, { status: 503 });
   }
   if (summary.failed) captureServerMessage("Wage Watch alerts failed to send", { scope: "watch_alerts", failed: summary.failed });

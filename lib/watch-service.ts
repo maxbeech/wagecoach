@@ -124,10 +124,19 @@ export interface RunSummary { watchers: number; due: number; sent: number; faile
  * their plan, claim each one in the sent-log, then send one email per person.
  * A failed send gives its claims back so tomorrow's run retries them.
  */
-export async function runAlerts(today: string, d: WatchDeps): Promise<RunSummary | { error: "not_configured" }> {
+export async function runAlerts(today: string, d: WatchDeps): Promise<RunSummary | { error: "not_configured" | "store_unavailable" }> {
   if (!d.store) return { error: "not_configured" };
+  // The read can fail on a database outage (e.g. a Postgres connect error). Report it as a
+  // controlled error so the cron answers 503 instead of throwing out of the route.
+  let watchers: Watcher[];
+  try {
+    watchers = await d.store.listActive();
+  } catch (err) {
+    captureServerError(err, { scope: "watch_alerts", step: "list_active" });
+    return { error: "store_unavailable" };
+  }
   const summary: RunSummary = { watchers: 0, due: 0, sent: 0, failed: 0, skipped: 0 };
-  for (const watcher of await d.store.listActive()) {
+  for (const watcher of watchers) {
     summary.watchers++;
     const { places, plan } = viewOf(watcher);
     const due = dueAlerts(places, plan.leadDays, today);
