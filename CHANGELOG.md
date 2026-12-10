@@ -2,6 +2,11 @@
 
 - Update Next.js and Sentry to releases containing the applicable security fixes.
 
+
+## 2026-12-10
+
+- Sentry logs quota: the console integration now forwards only `warn` and `error` to Sentry logs. `log` and `info` lines stay in the host logs. The previous setting sent every console line, which used up the shared monthly logs allowance.
+
 ## 2026-12-05 · Calculator measurement
 
 - Send safe page URLs to analytics. Exclude calculator inputs, checkout session identifiers and referrer query strings while preserving campaign attribution. Editing a calculation no longer adds a page view.
