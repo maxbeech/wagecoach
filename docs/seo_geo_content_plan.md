@@ -184,3 +184,41 @@ Cluster H, parent: overtime calculator (hours, breaks and salary basis)
 - salary and overtime calculator | 390 / LOW
 
 Not targeted: paycheck calculator and payroll calculator (550,000 each). Both need a tax withholding engine we do not run, and the SERP belongs to ADP, SmartAsset and Gusto. Capture that demand through gross pay and salary to hourly instead.
+
+## 6. Page ownership and link map (11 Dec 2026 sweep)
+
+Search Console, 12 Sep to 10 Dec 2026: 0 clicks, 1,339 impressions, average position 39.2. After the August 2026 spam update the site is small and mostly unseen, so the plan is fewer, stronger pages and a link structure that makes every guide reachable. Several keywords in sections 1 to 5 no longer have their own page: those posts were merged and redirected (lib/redirects.ts), and the keyword is now served by the surviving owner below. Do not publish a new page for a keyword that has an owner.
+
+| Keyword family | Owner page |
+|---|---|
+| time and a half, how to calculate overtime, flsa overtime, holiday pay | /blog/how-to-calculate-overtime-pay |
+| exempt vs non exempt, flsa exemptions, salaried overtime | /blog/exempt-vs-non-exempt-employees |
+| overtime by state | /blog/overtime-rules-by-state; California: /blog/california-overtime-rules |
+| regular rate of pay | /blog/regular-rate-of-pay |
+| on call pay, standby pay | /blog/on-call-pay-rules |
+| travel time pay | /blog/travel-time-pay-rules |
+| break laws, meal and rest breaks | /blog/break-laws-by-state |
+| minimum wage 2026 by state, city vs state minimum | /blog/minimum-wage-2026-by-state |
+| tipped minimum wage, tip credit | /blog/tipped-minimum-wage-and-tip-credit; tip pooling: /blog/tip-pooling-rules |
+| final paycheck, severance pay | /blog/final-paycheck-laws-by-state |
+| pto payout, use it or lose it | /blog/pto-payout-use-it-or-lose-it |
+| wage garnishment | /blog/wage-garnishment-rules |
+| gross pay, gross vs net, pay stub | /blog/what-is-gross-pay, /blog/how-to-read-a-pay-stub |
+| independent contractor vs employee, misclassification, 1099 vs w2 | /blog/independent-contractor-vs-employee |
+| wage theft | /blog/what-is-wage-theft |
+| how to file a wage claim, report wage theft | /blog/how-to-file-a-wage-claim |
+| department of labor complaint | /blog/file-department-of-labor-complaint |
+| back pay | /blog/what-is-back-pay, /calculators/back-pay-calculator |
+| demand letter for unpaid wages | /blog/demand-letter-unpaid-wages |
+| attorney for unpaid wages | /blog/attorney-for-unpaid-wages |
+| statute of limitations unpaid wages | /blog/statute-of-limitations-unpaid-wages |
+| wage claim california | /blog/wage-claim-california |
+| wage claim status | /blog/wage-claim-status |
+| unpaid overtime recovery | /blog/unpaid-overtime-recovery |
+
+Link structure: six guide clusters live in lib/related.ts (recovering unpaid wages, overtime, hours worked, minimum wage and tips, paychecks and deductions, classification). Each guide links to its cluster's three lead guides and the guides that follow it, then to guides that share a calculator, then to the lead of every other cluster. Before this sweep 14 of 31 guides, including the demand letter, attorney and statute of limitations guides that rank in the top 10 for some queries, received no related-guide link at all, because the old rule linked only through a shared calculator and almost every guide shares the overtime calculator. The blog index shows the clusters, state and city pages link to the guides for their topic, and /wage-claim links to the recovery cluster.
+
+Corrections to earlier choices:
+- Section 2 and 5 keywords such as "what is time and a half" (9,900) and "severance pay" (27,100) have no dedicated page after the audit; they are served by the owners above. Treat them as supporting terms of those owners, not as new page targets.
+- /blog/on-call-pay-rules was titled around "waiting by the phone", not the query. Search Console shows it at about position 29 with 125 impressions for "do you get paid for being on call"; the title now uses that wording.
+- /blog/independent-contractor-vs-employee had 107 impressions at about position 60 for "contractor vs employee" test and checklist variants. The title now names the IRS, FLSA and ABC tests it actually covers. It does not contain a checklist, so no checklist promise is made.

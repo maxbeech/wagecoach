@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PayCalculator from "@/components/PayCalculator";
+import GuideList from "@/components/GuideList";
+import { guidesBySlug } from "@/lib/related";
 import StateWageClaim from "@/components/StateWageClaim";
 import RateChangeAlert from "@/components/RateChangeAlert";
 import { stateKey } from "@/lib/locations";
@@ -135,6 +137,11 @@ export default async function StatePage({ params }: { params: Promise<{ slug: st
           </div>
         </section>
       )}
+
+      <GuideList
+        title={`Guides to read alongside ${s.name} law`}
+        guides={guidesBySlug(["how-to-file-a-wage-claim", "final-paycheck-laws-by-state", "overtime-rules-by-state", "break-laws-by-state", "minimum-wage-2026-by-state", "statute-of-limitations-unpaid-wages"])}
+      />
 
       <section className="mt-8">
         <h2 className="font-display text-sm font-semibold text-ink">Other states</h2>

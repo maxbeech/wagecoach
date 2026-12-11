@@ -487,7 +487,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: "independent-contractor-vs-employee",
-    title: "Independent Contractor vs Employee: Are You Misclassified?",
+    title: "Independent Contractor vs Employee: IRS, FLSA and ABC Tests",
     description: "The IRS common-law test, the FLSA economic-reality test, and the real cost of being called a 1099 contractor when you're legally an employee owed overtime and minimum wage.",
     date: "2026-06-20", readMins: 9, keyword: "independent contractor vs employee", related: ["exempt-salary-calculator"],
     body: [
@@ -707,7 +707,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: "on-call-pay-rules",
-    title: "On-Call Pay: When Waiting by the Phone Has to Be Paid",
+    title: "Do You Get Paid for Being On Call? The Rules Explained",
     description: "The FLSA test for on-call pay in 2026: engaged-to-wait vs waiting-to-be-engaged, when standby time is paid, and how restrictive on-call policies can owe you wages.",
     date: "2026-10-21", readMins: 7, keyword: "on call pay rules", related: ["overtime-calculator"],
     body: [

@@ -1,3 +1,9 @@
+## 2026-12-11 · Links and keyword sweep
+
+- Related guides now come from six topic clusters in `lib/related.ts` instead of only a shared calculator. Before, 14 of 31 guides received no related-guide link. The blog index shows the clusters, state and city pages link to the guides for their topic, and `/wage-claim` links to the recovery guides. `test/related.test.mts` now checks every guide is in a cluster and linked from at least two others.
+- Retitled the on-call pay and independent contractor guides from Search Console wording.
+- `docs/seo_geo_content_plan.md` gained a page-ownership map (section 6). Proposals not applied are in `docs/link-keyword-sweep-2026-12-11.md`.
+
 ## 2026-12-05 · Runtime updates
 
 - Update Next.js and Sentry to releases containing the applicable security fixes.

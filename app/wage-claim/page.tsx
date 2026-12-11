@@ -4,6 +4,8 @@ import BackPayCalculator from "@/components/BackPayCalculator";
 import { STATES } from "@/lib/states";
 import { SITE } from "@/lib/site";
 import { safeJsonLd } from "@/lib/json-ld";
+import GuideList from "@/components/GuideList";
+import { GUIDE_CLUSTERS, guidesBySlug } from "@/lib/related";
 import { Eyebrow, SectionHeading } from "@/components/primitives";
 
 export const revalidate = 604800; // weekly ISR
@@ -50,6 +52,12 @@ export default function WageClaimIndex() {
         </div>
       </section>
 
+
+      <GuideList
+        title="Guides to recovering unpaid wages"
+        className="mt-12"
+        guides={guidesBySlug(GUIDE_CLUSTERS[0].slugs).slice(0, 8)}
+      />
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd({
         "@context": "https://schema.org", "@type": "BreadcrumbList",

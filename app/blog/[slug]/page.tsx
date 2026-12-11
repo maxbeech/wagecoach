@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { POSTS, getPost } from "@/lib/posts";
 import { BlogImage } from "@/components/BlogImage";
 import { getCalc } from "@/lib/calculators";
-import { relatedPosts } from "@/lib/related";
+import { relatedPosts, clustersForPost } from "@/lib/related";
 import { SITE } from "@/lib/site";
 import { safeJsonLd } from "@/lib/json-ld";
 import { Eyebrow, SectionHeading } from "@/components/primitives";
@@ -74,6 +74,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
   const related = (p.related ?? []).map(getCalc).filter(Boolean);
   const faq = extractFaq(p.body);
   const moreGuides = relatedPosts(p.slug);
+  const topic = clustersForPost(p.slug)[0];
 
   return (
     <article className="mx-auto max-w-2xl">
@@ -146,7 +147,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
       {moreGuides.length > 0 && (
         <section className="mt-8">
-          <h2 className="font-display text-lg font-semibold text-ink">Related guides</h2>
+          <h2 className="font-display text-lg font-semibold text-ink">{topic ? `More on ${topic.title.toLowerCase()}` : "Related guides"}</h2>
           <ul className="mt-3 space-y-2">
             {moreGuides.map((g) => (
               <li key={g.slug}>
